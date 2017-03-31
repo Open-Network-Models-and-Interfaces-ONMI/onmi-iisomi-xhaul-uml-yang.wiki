@@ -105,9 +105,6 @@ cd $ODL_KARAF_HOME
 ./bin/karaf
 ```
 
-For installation and remote access of the persistent database ElasticSearch,   
-please follow the instructions in [Install persistent database](./apps/persistentDatabase#installation)
-
 ### Step #3 Modify, build, install and start the PoC applications and OpenDaylight
 Karaf is not running for the next steps. In Karaf CLI shutdown and confirm (yes) if necessary.
 ```
