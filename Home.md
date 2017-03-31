@@ -1,15 +1,5 @@
 # Instructions for TST
 
-A common folder to share code for the 4th ONF Wireless PoC.
-
-According to the software architecture ODL internal applications are stored in folder "apps" (applications), while the ODL DLUX client applications are stored in folder "ux" (user experience).
-
-## Software Architecture
-The following figure shows the proposed software architecture. 
-Please consider it as a "working document" or guidelines.
-
-![Software architecture](software_architecture.png?raw=true "Software architecture")
-
 ## Installation
 
 
