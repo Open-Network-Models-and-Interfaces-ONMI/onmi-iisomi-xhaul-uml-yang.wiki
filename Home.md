@@ -67,7 +67,6 @@ drwxrwxr-x  5 your_user_name your_user_name 4096 Okt 25 17:18 ./
 drwxr-xr-x 25 your_user_name your_user_name 4096 Okt 25 16:50 ../
 drwxrwxr-x 15 your_user_name your_user_name 4096 Okt 20 14:26 CENTENNIAL/
 drwxrwxr-x 14 your_user_name your_user_name 4096 Okt 25 20:04 distribution-karaf-0.5.1-Boron-SR1/
-drwxrwxr-x  6 your_user_name your_user_name 4096 Okt 25 17:18 elasticsearch-head/
 ```
 
 #### Step #2.1 - Download Karaf/ Opendaylight package and unpack
@@ -98,30 +97,10 @@ git clone https://github.com/OpenNetworkingFoundation/CENTENNIAL.git
 cd CENTENNIAL/code
 ```
 
-#### Step #2.3 -  Start Karaf and install ElasticSearch  
-Start karaf with:
-```
-cd $ODL_KARAF_HOME
-./bin/karaf
-```
-
 ### Step #3 Modify, build, install and start the PoC applications and OpenDaylight
 Karaf is not running for the next steps. In Karaf CLI shutdown and confirm (yes) if necessary.
 ```
 shutdown
-```
-
-#### Step #3.1 - Patch  
-For a robust web GUI it is necessary to add a ["patch"](https://github.com/OpenNetworkingFoundation/CENTENNIAL/tree/master/code/apps/dlux) to ODL DLUX.
-```
-cp ./apps/dlux/loader.implementation-0.4.1-Boron-SR1.jar $ODL_KARAF_HOME/system/org/opendaylight/dlux/loader.implementation/0.4.1-Boron-SR1
-```
-
-Install necessary web components.
-```
-cd ./ux/mwtnCommons/mwtnCommons-module/src/main/resources/mwtnCommons/
-bower install
-cd ../../../../../../../
 ```
 
 #### Step #3.2 - Build  
@@ -161,13 +140,11 @@ odl-toaster
 ```
 Now you should be able to add the new bundles in the karaf console.
 ```
-feature:repo-add mvn:org.apache.karaf.decanter/apache-karaf-decanter/1.1.0/xml/features
 feature:repo-add mvn:org.opendaylight.mwtn/mwtn-parent/0.4.0-SNAPSHOT/xml/features
 ```
  ... and install them:
 ```
 feature:install \
-elasticsearch \
 odl-mwt-models \
 odl-mwtn-all
 ```
@@ -176,20 +153,6 @@ It takes some time ...
 **Application for event handling**
 ```
 feature:install odl-mwt-nodediscovery  
-```
-
-[Spectrum Management application](https://github.com/OpenNetworkingFoundation/CENTENNIAL/tree/master/code/apps/spectrum):
-```
-feature:repo-add mvn:com.highstreet.technologies.odl.app.spectrum/scheduler-features/0.4.0-SNAPSHOT/xml/features
-bundle:install -s mvn:net.iharder/base64/2.3.9
-bundle:install -s mvn:com.github.briandilley.jsonrpc4j/jsonrpc4j/1.2.0
-bundle:install -s mvn:com.sun.jersey/jersey-client/1.17
-feature:install odl-scheduler odl-scheduler-api odl-scheduler-rest odl-scheduler-ui
-```
-[Closed Loop Automation application](https://github.com/OpenNetworkingFoundation/CENTENNIAL/tree/master/code/apps/closedLoopAutomation):
-```
-feature:repo-add mvn:com.highstreet.technologies.odl.app/closedLoopAutomation-features/0.4.0-SNAPSHOT/xml/features
-feature:install odl-closedLoopAutomation
 ```
 
 Subsequent starts are without clean:
