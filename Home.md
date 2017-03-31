@@ -150,11 +150,6 @@ odl-mwtn-all
 ```
 It takes some time ...
 
-**Application for event handling**
-```
-feature:install odl-mwt-nodediscovery  
-```
-
 Subsequent starts are without clean:
 ```
 cd $ODL_KARAF_HOME
