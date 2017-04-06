@@ -137,17 +137,7 @@ odl-restconf-all \
 odl-mdsal-apidocs \
 odl-dlux-all \
 odl-toaster
-```
-Now you should be able to add the new bundles in the karaf console.
-```
-feature:repo-add mvn:org.opendaylight.mwtn/mwtn-parent/0.4.0-SNAPSHOT/xml/features
-```
- ... and install them:
-```
-feature:install \
-odl-mwt-models \
-odl-mwtn-all
-```
+
 It takes some time ...
 
 Subsequent starts are without clean:
