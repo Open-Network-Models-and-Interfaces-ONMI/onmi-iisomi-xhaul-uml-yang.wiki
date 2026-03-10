@@ -81,6 +81,13 @@ To add support for a *new* model (i.e., a new folder under **pruning-and-refacto
 6. **Locate the output**
    - Generated YANG files will appear under:  
      `<workspace>/5G-xHaul/models/tools/xmi-to-yang/target/yang/`.
+7. **Canonical order**
+   - change the order in canonical form using the following command:  
+     `sudo /usr/local/bin/pyang -f yang --yang-canonical -o YangModule.yang YangModule.yang`.
+
+Example : `sudo /usr/local/bin/pyang -f yang --yang-canonical -o ethernet-container-2-0.yang ethernet-container-2-0.yang `
+
+
 
 > **Tip:** Using an existing module as a template (e.g., `air-interface`) ensures consistent structure and reduces setup mistakes when introducing a new model.
 
